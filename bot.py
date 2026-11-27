@@ -248,6 +248,17 @@ def stats_text():
             f"Aktiv: búgin {act(1)} · 7 kún {act(7)} · 30 kún {act(30)}") + app_stats()
 
 
+# ---------- bot haqqında maǵlıwmat (silteme bólisilgende kórinedi) ----------
+SHORT_DESC = "NUR ZIKR 2.0 — tasbeh, namaz waqıtları, dualar, Allah'tıń 99 atı hám qıbla. Qaraqalpaq tilinde."
+LONG_DESC = ("Assalawma áleykum! NUR ZIKR — Qaraqalpaq tilindegi islamiy járdemshi.\n\n"
+             "📿 Tasbeh: zikrler, salawatlar hám óz zikrińiz\n"
+             "🕌 Namaz waqıtları: 18 qala, eskertpeler\n"
+             "🤲 Dualar: arabsha, oqılıwı hám mánisi\n"
+             "✨ Allah'tıń 99 gózzal atı\n"
+             "🧭 Qıbla · 🌙 Ramazan · 📊 Statistika\n"
+             "📖 Hár kúni sahıyh hadis\n\n"
+             "Baslaw ushın «Start» túymesin basıń.")
+
 # ---------- buyrıqlar ----------
 WELCOME = ("Assalawma áleykum! <b>NUR ZIKR</b> ge xosh keldińiz.\n\n"
            "📿 Zikr tasbeh hám salawatlar\n🕌 Namaz waqıtları hám qıbla\n🤲 Dualar hám sahıyh hadisler\n"
@@ -378,6 +389,9 @@ def main():
         {"command": "qala", "description": "Qalanı ózgertiw"},
         {"command": "hadis", "description": "Búgingi hadis"},
         {"command": "stop", "description": "Kúndelikli hadisti óshiriw"}])
+    # Siltemeni jibergende hám bos chatta kórinetuǵın maǵlıwmat
+    api("setMyShortDescription", short_description=SHORT_DESC)
+    api("setMyDescription", description=LONG_DESC)
     log.info("Bot iske tústi (v2.0)")
     offset = 0
     while True:

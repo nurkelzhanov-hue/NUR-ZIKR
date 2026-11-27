@@ -50,6 +50,30 @@ export default {
       return new Response("ok", { headers: CORS });
     }
 
+    // ---- NUR hamyan: tiyinlerdi serverde tastıyıqlaw ----
+    // Kúnine bir adamǵa eń kóbi 1300 NUR (1000 zikr + bonuslar). Artıǵı esaplanbaydı.
+    if (u.pathname === "/nur" && req.method === "POST") {
+      let b;
+      try { b = await req.json(); } catch { return new Response("bad", { status: 400, headers: CORS }); }
+      const id = await verify(String(b.initData || ""), env.BOT_TOKEN);
+      if (!id) return new Response("auth", { status: 401, headers: CORS });
+      const add = Math.max(0, Math.min(1300, Math.floor(Number(b.add) || 0)));
+      const ton = /^[EUk0][Qf][A-Za-z0-9_-]{46}$/.test(String(b.ton || "")) ? String(b.ton) : null;
+      const day = await env.DB.prepare("SELECT n FROM nur_day WHERE uid=? AND day=?").bind(id, today0).first();
+      const n = Math.min(add, Math.max(0, 1300 - (day?.n || 0)));
+      const st = [env.DB.prepare("INSERT INTO nur(uid,ok,ton,upd) VALUES(?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ok=ok+excluded.ok, ton=COALESCE(excluded.ton,ton), upd=excluded.upd").bind(id, n, ton, now)];
+      if (n) st.push(env.DB.prepare("INSERT INTO nur_day(uid,day,n) VALUES(?,?,?) ON CONFLICT(uid,day) DO UPDATE SET n=n+excluded.n").bind(id, today0, n));
+      await env.DB.batch(st);
+      const r = await env.DB.prepare("SELECT ok FROM nur WHERE uid=?").bind(id).first();
+      return json({ ok: r?.ok || 0, got: n });
+    }
+    // Admin: GET /nur/top  (X-Key) — token tarqatıw ushın dizim
+    if (u.pathname === "/nur/top" && req.method === "GET") {
+      if (!env.ADMIN_KEY || req.headers.get("X-Key") !== env.ADMIN_KEY) return new Response("no", { status: 403, headers: CORS });
+      const r = await env.DB.prepare("SELECT uid,ok,ton FROM nur ORDER BY ok DESC LIMIT 1000").all();
+      return json(r.results || []);
+    }
+
     // ---- Jamaat zikri ----
     if (u.pathname === "/jamaat" && req.method === "GET") {
       return json(await jamaat(env));

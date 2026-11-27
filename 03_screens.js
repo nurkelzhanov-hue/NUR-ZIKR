@@ -54,7 +54,7 @@ PAGES.home = () => {
   const ram = r && (r.td || r.pre) ? rcard("page", 'data-p="ramazan"', ibox("moon"), r.td ? `Ramazan ${r.td.n}-kúni` : `Ramazanǵa ${r.start} kún qaldı`, r.td ? `Saharlik ${hm(timesFor(new Date(r.td.t))[0])} · Iftar ${hm(timesFor(new Date(r.td.t))[4])}` : "Oraza niyeti, duaları hám kestesi") : "";
   return {
     home: 1, bg: "home",
-    head: `<img class="logo" src="${AS}logo/logo.png" alt="NUR ZIKR 2.0"><h1>Assalawma áleykum!<small>${N0.getUTCDate()} ${GM[N0.getUTCMonth()]} · ${H0.d} ${HM[H0.m - 1]} ${H0.y}</small></h1><div class="div"></div><button class="tb" data-a="remind" aria-label="Eskertpeler">${gi("bell")}</button>`,
+    head: `<img class="logo" src="${asset("logo/logo.png")}" alt="NUR ZIKR 2.0"><h1>Assalawma áleykum!<small>${N0.getUTCDate()} ${GM[N0.getUTCMonth()]} · ${H0.d} ${HM[H0.m - 1]} ${H0.y}</small></h1><div class="div"></div><button class="tb" data-a="remind" aria-label="Eskertpeler">${gi("bell")}</button>`,
     h: `<div class="card nc"><div class="ph" style="${bgi(IMG.bg.namaz)}"></div><div class="t"><small>Keyingi namaz: <b>${PN[p.i]}</b></small><div class="cd num" id="cd">${hms(p.left)}</div></div></div>
       <div class="pt6">${p.T.map((t, j) => `<div class="${j === p.i ? "on" : ""}">${pi(j)}${PN[j]}<b class="num">${hm(t)}</b></div>`).join("")}</div>
       <button class="loc" data-a="city">${ic("pin")}${esc(c[1])}, Qaraqalpaqstan</button>
@@ -71,7 +71,7 @@ PAGES.home = () => {
       ${ram}
       <div class="card tap rc" data-a="page" data-p="names"><span class="th" style="${bgi("ornaments/allah.webp")}"></span><span class="t"><b>Allah'tıń 99 gózzal atı</b><small>Ásmaul-Husna · hár atı ushın tasbeh</small></span>${ic("right", "chev")}</div>
       <div class="card tap rc" data-a="openz" data-k="${dz.k}"><span class="ib">${gi("tasbeh")}</span><span class="t"><b>Kúndelikli zikr</b><div class="ar">${dz.ar}</div><small>${esc(dz.lat.length > 40 ? dz.lat.slice(0, 40) + "…" : dz.lat)}${dz.mean ? " — " + esc(dz.mean) : ""}</small></span>${ic("right", "chev")}</div>
-      <div class="card rc" style="align-items:flex-start"><span class="ib"><img class="gi" src="${AS}ornaments/flower.png" alt=""></span><span class="t"><b>Kúndelikli hadis</b><p>${esc(hd.t)}</p><span class="chip">${ic("check")}Sahıyh · ${esc(hd.s)}</span></span></div>
+      <div class="card rc" style="align-items:flex-start"><span class="ib"><img class="gi" src="${asset("ornaments/flower.png")}" alt=""></span><span class="t"><b>Kúndelikli hadis</b><p>${esc(hd.t)}</p><span class="chip">${ic("check")}Sahıyh · ${esc(hd.s)}</span></span></div>
       <div class="sec">Jamaat zikri</div>${jamaatHTML()}
       <button class="btn add w" data-a="shareapp">${ic("send")}Dostlarǵa usınıs etiw</button>`
   };
@@ -89,7 +89,7 @@ PAGES.tasbeh = () => {
   const c = cnt(cur.k), L = cur.ar.length;
   return {
     t: "Tasbeh", bg: "tasbeh", right: ["bset", "gear", "Tasbeh túri"],
-    h: `<div style="text-align:center"><button class="tsel" data-a="pick"><span>${esc(cur.lat)}</span>${ic("down")}</button></div>
+    h: `<div style="text-align:center"><div class="nrow">${nurChip()}</div><button class="tsel" data-a="pick"><span>${esc(cur.lat)}</span>${ic("down")}</button></div>
       <div class="tar">${cur.ar ? `<div class="ar${L > 80 ? " s" : L > 24 ? " m" : ""}">${cur.ar}</div>` : ""}${cur.mean ? `<small>${esc(cur.mean)}</small>` : ""}</div>
       <div class="ringw" id="ringw"><canvas id="ring"></canvas>
         <div class="cv"><b id="cn">${c[0]}</b><span id="cg">/ ${c[1]}</span><em id="ctot">Jámi: ${fmtN(c[2])}</em></div>
@@ -104,8 +104,8 @@ PAGES.tasbeh = () => {
   };
 };
 function bsetSheet() {
-  sheet(`<h3>Tasbeh túri</h3><div class="fld"><label>Monshaq</label><div class="bp">${IMG.beads.map((p, i) => `<button class="${(S.p.bead || 0) === i ? "on" : ""}" data-a="bead" data-v="${i}" aria-label="${BEAD_N[i]}"><img src="${AS}${p}" alt="${BEAD_N[i]}"></button>`).join("")}</div></div>
-    <div class="fld"><label>Shashaq</label><div class="bp t3">${IMG.tassels.map((p, i) => `<button class="${(S.p.tas || 0) === i ? "on" : ""}" data-a="tas" data-v="${i}" aria-label="${TAS_N[i]}"><img src="${AS}${p}" alt="${TAS_N[i]}"></button>`).join("")}</div></div>
+  sheet(`<h3>Tasbeh túri</h3><div class="fld"><label>Monshaq</label><div class="bp">${IMG.beads.map((p, i) => `<button class="${(S.p.bead || 0) === i ? "on" : ""}" data-a="bead" data-v="${i}" aria-label="${BEAD_N[i]}"><img src="${asset(p)}" alt="${BEAD_N[i]}"></button>`).join("")}</div></div>
+    <div class="fld"><label>Shashaq</label><div class="bp t3">${IMG.tassels.map((p, i) => `<button class="${(S.p.tas || 0) === i ? "on" : ""}" data-a="tas" data-v="${i}" aria-label="${TAS_N[i]}"><img src="${asset(p)}" alt="${TAS_N[i]}"></button>`).join("")}</div></div>
     <button class="btn sec2 w" data-a="pick">${ic("list")}Zikr saylaw</button>`);
 }
 function selectZ(k) { if (!IT[k]) return; cur = IT[k]; S.p.last = k; save("p"); }
@@ -170,93 +170,125 @@ function nsetSheet() {
 }
 
 /* ---------- QÍBLA ---------- */
-let qOn = false, qHead = null, qLoc = null, qAcc = null;
+// Kaaba dial ústinde haqıyqıy qıbla baǵdarında turadı; altın iyne — telefonnıń ushı qaraǵan baǵdar.
+// Dial tek haqıyqıy (absolute) kompas maǵlıwmatı kelgende buriladı — jalǵan qozǵalıs joq.
+let qOn = false, qHead = null, qLoc = null, qAcc = null, qSrc = "", qRot = 0, qOk = false, qTimer = null;
 function qBearing() { const c = city(), a = qLoc || [c[2], c[3]]; return bearing(a[0], a[1], KAABA[0], KAABA[1]); }
-function qHandler(e) {
-  let h = null;
-  if (e && e.webkitCompassHeading != null) { h = e.webkitCompassHeading; qAcc = e.webkitCompassAccuracy; }
-  else if (e && e.alpha != null && (e.absolute || e.type === "deviceorientationabsolute")) h = 360 - e.alpha;
-  if (h != null) setHead(h);
+const scrAng = () => { try { return (screen.orientation && screen.orientation.angle) || window.orientation || 0; } catch (e) { return 0; } };
+function headingFrom(al, be, ga) {                       // telefonnıń ushı (yamasa tik uslansa — artı) qaraǵan baǵdar
+  const a = al * R, b = be * R, g = ga * R, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+  let E, N;
+  if (Math.abs(cb) >= .35) { E = -sa * cb; N = ca * cb; }                       // tegis yamasa azıraq qıysıq
+  else { E = -ca * sg - sa * sb * cg; N = -sa * sg + ca * sb * cg; }           // tik uslanǵan
+  return (Math.atan2(E, N) / R + 360) % 360;
 }
-function tgHandler() { const a = TG.DeviceOrientation.alpha; if (a != null && TG.DeviceOrientation.absolute !== false) setHead(360 - a / R); }
-function setHead(h) {
-  qHead = (h + 360) % 360;
+function qHandler(e) {
+  if (!e) return;
+  if (e.webkitCompassHeading != null) { qAcc = e.webkitCompassAccuracy; return setHead(e.webkitCompassHeading + scrAng(), "iOS kompası"); }
+  if (e.alpha == null) return;
+  if (e.absolute || e.type === "deviceorientationabsolute") setHead(headingFrom(e.alpha, e.beta || 0, e.gamma || 0) + scrAng(), "Telefon kompası");
+}
+function tgHandler() {
+  const d = TG.DeviceOrientation; if (!d || d.alpha == null) return;
+  if (d.absolute === false) { qStatus("Bul qurılmada magnit kompas joq — baǵdardı gradus boyınsha tabıń", 1); return; }
+  setHead(headingFrom(d.alpha / R, (d.beta || 0) / R, (d.gamma || 0) / R) + scrAng(), "Telegram kompası");
+}
+function qStatus(m, warn) { const s = $("#qst"); if (s) { s.textContent = cvIf(m); s.style.color = warn ? "var(--gold-l)" : ""; } }
+function setHead(h, src) {
+  if (!isFinite(h)) return;
+  h = (h % 360 + 360) % 360;
+  if (qHead == null) { qHead = h; qRot = -h; }
+  let d = ((-h - qRot) % 360 + 540) % 360 - 180;      // eń qısqa jol (359° → 0° aylanbaydı)
+  qRot += d * .35; qHead = h; qSrc = src;
   const dial = $("#dial"); if (!dial) return;
-  dial.style.transform = `rotate(${-qHead}deg)`;
-  const b = qBearing(), diff = Math.abs(((b - qHead + 540) % 360) - 180), ok = diff < 5, box = $(".qb");
-  if (box && ok !== box.classList.contains("ok")) { box.classList.toggle("ok", ok); if (ok) hap("ok"); }
-  const s = $("#qst"); if (s) s.textContent = cvIf(ok ? "Qıblaǵa qaradıńız" : `Telefondı burıń: ${Math.round(diff)}°`);
+  dial.style.transform = `rotate(${qRot}deg)`;
+  const b = qBearing(), diff = Math.abs(((b - h + 540) % 360) - 180), ok = diff <= 4, box = $(".qb");
+  if (ok !== qOk) { qOk = ok; if (box) box.classList.toggle("ok", ok); if (ok) hap("ok"); }
+  qStatus(ok ? "Qıblaǵa qaradıńız" : `${diff < 90 ? "Jaqın" : "Telefondı burıń"}: ${Math.round(diff)}° ${(((b - h + 540) % 360) - 180) > 0 ? "oń jaqqa" : "shep jaqqa"}`);
+  const sd = $("#qsrc"); if (sd) sd.textContent = cvIf("Derek: " + src);
   const w = $("#qacc"); if (w) w.classList.toggle("hide", !(qAcc != null && (qAcc < 0 || qAcc > 25)));
 }
 function startQibla() {
-  const st = m => { const s = $("#qst"); if (s) s.textContent = cvIf(m); };
-  getLoc();
+  getLoc(); qHead = null; qOk = false;
+  qStatus("Sensor iske túsip atır…");
+  let tg = false;
   try {
     if (tgv("8.0") && TG.DeviceOrientation) {
+      tg = true;
       TG.onEvent("deviceOrientationChanged", tgHandler);
-      TG.DeviceOrientation.start({ refresh_rate: 60, need_absolute: true }, ok => { if (!ok) webQibla(); });
-      qOn = true; st("Telefondı tegis uslap, áste burıń"); noSensorCheck(); return;
+      TG.onEvent("deviceOrientationFailed", () => { qStatus("Telegram kompasqa ruxsat bermedi — brauzer sensorı sınalıp atır"); webQibla(); });
+      TG.DeviceOrientation.start({ refresh_rate: 50, need_absolute: true }, ok => { if (!ok) webQibla(); });
     }
-  } catch (e) {}
-  webQibla();
+  } catch (e) { tg = false; }
+  if (!tg) webQibla(); else setTimeout(() => { if (qHead == null) webQibla(); }, 1500);
+  qOn = true;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { if (qHead == null && qOn) qStatus("Kompas sensorı maǵlıwmat bermedi. Bul qurılmada magnit kompas joq yamasa Telegram eski. Telegramdı jańalań yamasa baǵdardı gradus boyınsha tabıń.", 1); }, 4500);
 }
+let webOn = false;
 async function webQibla() {
+  if (webOn) return;
   try {
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") { const r = await DeviceOrientationEvent.requestPermission(); if (r !== "granted") throw 0; }
-    addEventListener("deviceorientationabsolute", qHandler); addEventListener("deviceorientation", qHandler); qOn = true;
-    const s = $("#qst"); if (s) s.textContent = cvIf("Telefondı tegis uslap, áste burıń"); noSensorCheck();
-  } catch (e) { const s = $("#qst"); if (s) s.textContent = cvIf("Kompasqa ruxsat berilmedi"); }
+    addEventListener("deviceorientationabsolute", qHandler); addEventListener("deviceorientation", qHandler); webOn = true;
+  } catch (e) { qStatus("Kompasqa ruxsat berilmedi", 1); }
 }
-function noSensorCheck() { setTimeout(() => { if (qHead == null && $("#qst")) $("#qst").textContent = cvIf("Kompas sensorı maǵlıwmat bermedi. Baǵdardı gradus boyınsha tabıń."); }, 3000); }
 function getLoc() {
-  const okf = (la, lo) => { qLoc = [la, lo]; const e = $("#qloc"); if (e) e.textContent = cvIf("GPS boyınsha anıq orın"); const b = $("#qdeg"); if (b) b.textContent = Math.round(qBearing()) + "°"; const n = $("#needle"); if (n) n.setAttribute("transform", `rotate(${qBearing()} 150 150)`); };
-  const bad = () => { const e = $("#qloc"); if (e) e.textContent = cvIf(`Orın ruxsatı joq — ${city()[1]} boyınsha`); };
+  const okf = (la, lo) => { qLoc = [la, lo]; const e = $("#qloc"); if (e) e.textContent = cvIf("GPS boyınsha anıq orın"); const b = $("#qdeg"); if (b) b.textContent = Math.round(qBearing()) + "°"; const k = $("#kaaba"); if (k) k.setAttribute("transform", `rotate(${qBearing()} 150 150)`); };
+  const bad = msg => { const e = $("#qloc"); if (e) e.textContent = cvIf(msg || `${city()[1]} boyınsha (GPS ruxsatı joq)`); const g = $("#qgps"); if (g) g.classList.remove("hide"); };
+  const web = () => { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => okf(p.coords.latitude, p.coords.longitude), () => bad(), { enableHighAccuracy: true, timeout: 10000 }); else bad(); };
   try {
     if (tgv("8.0") && TG.LocationManager) {
-      TG.LocationManager.init(() => { if (!TG.LocationManager.isLocationAvailable) return web(); TG.LocationManager.getLocation(d => d ? okf(d.latitude, d.longitude) : bad()); });
+      TG.LocationManager.init(() => {
+        const L = TG.LocationManager;
+        if (!L.isLocationAvailable) return web();
+        if (L.isAccessRequested && !L.isAccessGranted) return bad(`${city()[1]} boyınsha — Telegram sazlamalarında orınǵa ruxsat beriń`);
+        L.getLocation(d => d ? okf(d.latitude, d.longitude) : bad());
+      });
       return;
     }
   } catch (e) {}
   web();
-  function web() { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => okf(p.coords.latitude, p.coords.longitude), bad, { enableHighAccuracy: true, timeout: 10000 }); else bad(); }
 }
 function stopQibla() {
-  if (!qOn) return; qOn = false; qHead = null;
+  if (!qOn) return; qOn = false; qHead = null; clearTimeout(qTimer);
   try { if (TG && TG.DeviceOrientation) { TG.DeviceOrientation.stop(); TG.offEvent("deviceOrientationChanged", tgHandler); } } catch (e) {}
-  removeEventListener("deviceorientationabsolute", qHandler); removeEventListener("deviceorientation", qHandler);
+  removeEventListener("deviceorientationabsolute", qHandler); removeEventListener("deviceorientation", qHandler); webOn = false;
 }
 function compassSVG(b) {
   let ticks = "";
   for (let i = 0; i < 120; i++) { const a = i * 3, big = a % 30 === 0, mid = a % 15 === 0; ticks += `<line x1="150" y1="${big ? 36 : 38}" x2="150" y2="${big ? 50 : mid ? 46 : 43}" stroke="${big ? "#F5F6FA" : "rgba(245,246,250,.55)"}" stroke-width="${big ? 1.8 : 1}" transform="rotate(${a} 150 150)"/>`; }
   let nums = ""; for (let a = 30; a < 360; a += 30) if (a % 90) nums += `<text x="150" y="64" text-anchor="middle" font-size="9" fill="#9BA9BB" font-family="Inter,sans-serif" transform="rotate(${a} 150 150)">${a}</text>`;
-  const L = [["A", 0, "#E5383B"], ["Sh", 90, "#F5F6FA"], ["Q", 180, "#F5F6FA"], ["B", 270, "#F5F6FA"]].map(([t, a, f]) => `<text x="150" y="80" text-anchor="middle" font-size="21" font-weight="600" fill="${f}" font-family="Inter,sans-serif" transform="rotate(${a} 150 150)">${t}</text>`).join("");
+  const L = [["A", 0, "#E5383B"], ["Sh", 90, "#F5F6FA"], ["Q", 180, "#F5F6FA"], ["B", 270, "#F5F6FA"]].map(([t, a, f]) => `<text x="150" y="82" text-anchor="middle" font-size="20" font-weight="600" fill="${f}" font-family="Inter,sans-serif" transform="rotate(${a} 150 150)">${t}</text>`).join("");
+  const kaabaIcon = `<g transform="translate(150 68)"><circle r="17" fill="#081426" stroke="url(#gr2)" stroke-width="1.6"/><g transform="translate(0 1) scale(.78)"><path d="M-17 -10 L0 -19 L17 -10 L0 -1Z" fill="#3a3d44"/><path d="M-17 -10 L0 -1 V19 L-17 10Z" fill="#0c0d10"/><path d="M17 -10 L0 -1 V19 L17 10Z" fill="#1b1d22"/><path d="M-17 -5 L0 4 L17 -5 V-1 L0 8 L-17 -1Z" fill="url(#gr2)"/><path d="M5 9 L11 6 V14 L5 17Z" fill="#C9952F"/></g></g>`;
   return `<svg viewBox="0 0 300 300"><defs>
     <radialGradient id="cf" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#16283F"/><stop offset=".75" stop-color="#0B1A2D"/><stop offset="1" stop-color="#081426"/></radialGradient>
     <linearGradient id="er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD9A2"/><stop offset=".45" stop-color="#0E7F5C"/><stop offset=".7" stop-color="#18B889"/><stop offset="1" stop-color="#0A5E45"/></linearGradient>
     <linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".4" stop-color="#C9952F"/><stop offset=".6" stop-color="#FFE49A"/><stop offset="1" stop-color="#A87A22"/></linearGradient>
     <linearGradient id="nd1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9952F"/><stop offset=".5" stop-color="#FFF1C4"/><stop offset="1" stop-color="#D9A53C"/></linearGradient></defs>
     <circle cx="150" cy="150" r="147" fill="#050d18"/>
-    <circle cx="150" cy="150" r="140" fill="none" stroke="url(#er)" stroke-width="14"/>
+    <circle class="ring" cx="150" cy="150" r="140" fill="none" stroke="url(#er)" stroke-width="14"/>
     <circle cx="150" cy="150" r="147" fill="none" stroke="url(#gr2)" stroke-width="1.6"/><circle cx="150" cy="150" r="132.5" fill="none" stroke="url(#gr2)" stroke-width="1.6"/>
     <circle cx="150" cy="150" r="131" fill="url(#cf)"/>
     <g id="dial" class="dial">${ticks}${nums}${L}
-      <g id="needle" transform="rotate(${b} 150 150)"><path d="M150 58 L162 146 L150 152 Z" fill="url(#nd1)"/><path d="M150 58 L138 146 L150 152 Z" fill="#B8862B"/><path d="M150 58 L162 146 L138 146 Z" fill="none" stroke="#7a5418" stroke-width=".6"/></g></g>
-    <g transform="translate(150 152)"><path d="M-17 -10 L0 -19 L17 -10 L0 -1Z" fill="#2a2d33"/><path d="M-17 -10 L0 -1 V19 L-17 10Z" fill="#0c0d10"/><path d="M17 -10 L0 -1 V19 L17 10Z" fill="#17191d"/>
-      <path d="M-17 -5 L0 4 L17 -5 V-1 L0 8 L-17 -1Z" fill="url(#gr2)"/><path d="M5 9 L11 6 V14 L5 17Z" fill="#C9952F"/></g>
-    <path d="M150 4 L141 19 H159Z" fill="#18B889" stroke="#0A5E45"/></svg>`;
+      <g id="kaaba" transform="rotate(${b} 150 150)"><line x1="150" y1="86" x2="150" y2="118" stroke="#18B889" stroke-width="2" stroke-dasharray="3 3"/>${kaabaIcon}</g></g>
+    <g class="needle"><path d="M150 92 L159 150 L150 157 Z" fill="url(#nd1)"/><path d="M150 92 L141 150 L150 157 Z" fill="#B8862B"/><path d="M150 157 L156 150 L150 205 L144 150Z" fill="#2a3a50" stroke="#0a1422" stroke-width=".6"/></g>
+    <circle cx="150" cy="150" r="9" fill="url(#gr2)" stroke="#6b4a14"/><circle cx="150" cy="150" r="3" fill="#3a2808"/>
+    <path d="M150 4 L141 19 H159Z" fill="#F2C75C" stroke="#A87A22"/></svg>`;
 }
 PAGES.qibla = () => {
   const b = qBearing(), c = city();
   return {
     t: "Qıbla", bg: "qibla", right: ["qinfo", "info", "Kómek"],
     h: `<div class="qb">${compassSVG(b)}</div>
-      <div class="qinfo"><b class="num" id="qdeg">${Math.round(b)}°</b><div class="mut">Qıbla baǵdarı</div>
-        <div class="pill" style="margin-top:8px">${ic("pin", "gold")}<span id="qloc">${qLoc ? "GPS boyınsha anıq orın" : esc(c[1]) + ", Qaraqalpaqstan"}</span></div>
-        <div id="qst" style="margin:10px 0 0;font-weight:500;font-size:14px" class="em">Kompastı iske qosıń</div></div>
-      
-      <div class="warn hide" id="qacc">${ic("info")}<span>Kompas dálligi tómen. Telefondı 8 sanı formasında bir neshe márte aylandırıń.</span></div>
+      <div class="qinfo"><b class="num" id="qdeg">${Math.round(b)}°</b><div class="mut">Qıbla baǵdarı (arqadan saat tili boyınsha)</div>
+        <div class="pill" style="margin-top:8px">${ic("pin", "gold")}<span id="qloc">${qLoc ? "GPS boyınsha anıq orın" : esc(c[1]) + " boyınsha"}</span></div>
+        <div id="qst" style="margin:10px 0 2px;font-weight:600;font-size:15px" class="em">Kompastı iske qosıń</div><small class="mut" id="qsrc"></small></div>
+      <div class="warn hide" id="qacc">${ic("info")}<span>Kompas dálligi tómen. Telefondı 8 sanı formasında 2–3 márte aylandırıń.</span></div>
       <button class="btn ok w" data-a="qstart" style="margin:12px 0">${ic("compass")}Kompastı hám orındı qosıw</button>
-      <div class="warn">${ic("info")}<span>Telefondı tegis uslań, temir buyımlardan hám magnitlerden alıs turıń. Kaaba belgisi joqarıdaǵı jasıl belgige túskende — qıbla.</span></div>`
+      <button class="btn sec2 w hide" id="qgps" data-a="qloc" style="margin-bottom:12px">${ic("pin")}Orınǵa ruxsat beriw</button>
+      <div class="warn">${ic("info")}<span>Telefondı stolǵa qoyǵanday tegis uslań. Altın iyne — telefonıńızdıń ushı. Telefondı áste burıń: iyne Kaabaǵa jetkende kompas jasıl boladı hám telefon titireydi — bul qıbla. Temir buyımlar hám magnitlerden alıs turıń.</span></div>
+      <p class="note">Qala ishinde qıbla baǵdarı 1° tan az ózgeredi, sonlıqtan GPS ruxsatı bolmasa da tańlanǵan qala boyınsha baǵdar durıs.</p>`
   };
 };
 
@@ -285,7 +317,7 @@ PAGES.names = () => {
   const L = qq ? N.filter(x => norm(x.lat + " " + x.mean + " " + x.no).includes(qq)) : N;
   return {
     t: "Allah'tıń 99 gózzal atı", bg: "names",
-    h: `<div class="nmh"><div class="fr"><div class="ph" style="${bgi("ornaments/allah.webp")}"></div><img src="${AS}ornaments/arch.png" alt=""></div><b>Ásmaul-Husna</b><small>Allah'tıń 99 gózzal atı</small><br><span class="pg num" style="--p:${done / 99 * 100}%">${done} / 99</span></div>
+    h: `<div class="nmh"><div class="fr"><div class="ph" style="${bgi("ornaments/allah.webp")}"></div><img src="${asset("ornaments/arch.png")}" alt=""></div><b>Ásmaul-Husna</b><small>Allah'tıń 99 gózzal atı</small><br><span class="pg num" style="--p:${done / 99 * 100}%">${done} / 99</span></div>
       <div class="search">${gi("izlew", "")}<input id="qn" placeholder="Izlew: Rahman, 99, keshiriwshi…" value="${esc(q.names || "")}" autocomplete="off"></div>
       <div id="nlst">${L.map(x => `<div class="sr" data-a="openz" data-k="${x.k}">${med(x.no)}<span class="lt"><b>${esc(x.lat)}</b><small>${esc(x.mean)}</small></span><span class="an">${x.ar}</span></div>`).join("")}</div>
       <p class="note">Hár atı basılǵanda sol at ushın tasbeh ashıladı (33 ret).</p>`
@@ -319,8 +351,8 @@ PAGES.more = () => {
   const T = (a, p, icon, l) => `<button data-a="${a}" ${p}>${icon}${l}</button>`;
   return {
     t: "Kóbirek", bg: "more",
-    h: `<div class="ig">
-      ${T("page", 'data-p="ramazan"', gi("ramazan"), "Ramazan")}${T("page", 'data-p="zakat"', gi("zakat"), "Zakat")}${T("page", 'data-p="names"', `<img class="gi" src="${AS}ornaments/flower.png" alt="">`, "Allah'tıń 99 atı")}
+    h: `<button class="card tap rc nmore" data-a="page" data-p="wallet">${coin(44)}<span class="t"><b>NUR hamyan</b><small class="mut">Balans: <span class="nbal num gold">${fmtN(S.w.b)}</span> NUR · ${nurLevel().name}</small></span>${ic("right", "chev")}</button><div class="ig">
+      ${T("page", 'data-p="ramazan"', gi("ramazan"), "Ramazan")}${T("page", 'data-p="zakat"', gi("zakat"), "Zakat")}${T("page", 'data-p="names"', `<img class="gi" src="${asset("ornaments/flower.png")}" alt="">`, "Allah'tıń 99 atı")}
       ${T("page", 'data-p="qibla"', gi("qibla"), "Qıbla")}${T("page", 'data-p="stats"', gi("statistika"), "Statistika")}${T("page", 'data-p="kalendar"', ic("cal", "g"), "Kalendar")}
       ${T("remind", "", gi("bell"), "Eskertpeler")}${T("page", 'data-p="favs"', gi("bookmark"), "Saylanǵanlar")}${T("page", 'data-p="settings"', gi("sazlamalar"), "Sazlamalar")}
       ${T("page", 'data-p="hadis"', ic("hadis", "g"), "Hadisler")}${T("sharecard", "", ic("share", "g"), "Nátiyjeni bólisiw")}${T("shareapp", "", ic("send", "g"), "Dostlarǵa usınıs")}

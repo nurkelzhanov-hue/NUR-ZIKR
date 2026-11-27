@@ -50,9 +50,10 @@ function tapC() {
   if (cur.type === "s") { S.s.j++; jq++; }
   const done = c[0] >= c[1];
   clk(done);
+  nurTap(done, c[1]);
   if (done) { hap("ok"); const f = $("#fin"); f && f.classList.add("on"); sparks(); }
   else if (c[0] % 33 === 0) hap("mid"); else hap("light");
-  if (before < S.p.goal && before + 1 >= S.p.goal) { toast("Kúnlik maqset orınlandı! Alla qabıl etsin"); streak(); }
+  if (before < S.p.goal && before + 1 >= S.p.goal) { toast("Kúnlik maqset orınlandı! Alla qabıl etsin"); streak(); nurAdd(NUR.goal, "Kúnlik maqset"); }
   trimDays(S.s.d); save("c"); save("s"); updC(); animRing();
 }
 function updC() {

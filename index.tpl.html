@@ -18,14 +18,14 @@
 </style>
 </head>
 <body>
-<div id="sp" style="background-image:url('assets/backgrounds/home.webp')"><div class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><img src="assets/logo/logo.png" alt="NUR ZIKR 2.0"><small>TASBEH · NAMAZ · DUALAR</small></div>
+<div id="sp" style="background-image:url('%%SPBG%%')"></div>
 <div id="bg"></div>
 <div id="app">
   <header id="top"></header>
   <main id="view"></main>
 </div>
 <nav id="nav"><div class="in"></div></nav>
-<script>window.NZ_DATA=%%DATA%%;</script>
+<script>window.NZ_DATA=%%DATA%%;window.NZ_ASSETS=%%ASSETS%%;document.documentElement.style.setProperty('--divider',"url('"+NZ_ASSETS['ornaments/divider.png']+"')");</script>
 <script>
 %%JS%%
 </script>

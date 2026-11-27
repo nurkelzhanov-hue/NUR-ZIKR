@@ -3,7 +3,7 @@
 const CFG = {
   API: "",                                   // Cloudflare Worker (statistika + jamaat zikri). Bos bolsa — tek jergilikli.
   BOT: "nur_zikr_bot",
-  VER: "2.0"
+  VER: "2.1"
 };
 const D = window.NZ_DATA;
 const $ = (s, r = document) => r.querySelector(s);
@@ -60,7 +60,7 @@ const IC = {
 const ic = (n, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
 /* ---------- saqlaw: localStorage + Telegram CloudStorage ---------- */
-const KEYS = { c: "nz_c", s: "nz_s", p: "nz_p", f: "nz_f", r: "nz_r", z: "nz_z", u: "nz_u", q: "nz_q", n: "nz_n", dr: "nz_dr" };
+const KEYS = { c: "nz_c", s: "nz_s", p: "nz_p", f: "nz_f", r: "nz_r", z: "nz_z", u: "nz_u", q: "nz_q", n: "nz_n", dr: "nz_dr", w: "nz_w" };
 const S = {
   c: {},                                                    // zikr: k -> [sanaq, maqset, jámi]
   s: { d: {}, t: 0, b: 0, j: 0 },                           // kúnler, jámi, eń uzın seriya, jamaatqa qosılǵan
@@ -69,7 +69,8 @@ const S = {
   u: [],                                                    // óz zikrlerim: {id, lat, ar, mean, g}
   q: {},                                                    // eski nusqa maǵlıwmatı (saqlanadı, óshirilmeydi)
   n: {},                                                    // namaz belgisi: sáne -> [indeksler]
-  dr: {}                                                    // oqılǵan dualar: sáne -> [dua kodları]
+  dr: {},                                                   // oqılǵan dualar: sáne -> [dua kodları]
+  w: { b: 0, tot: 0, d: {}, bon: { last: "", st: 0 }, tk: {}, h: [], ton: "", sh: 0, ok: 0, q: 0 } // NUR hamyan
 };
 const U = {};
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };

@@ -21,9 +21,15 @@ document.addEventListener("click", e => {
     case "goal": S.p.goal = +v; save("p"); render(); hap("sel"); break;
     case "rday": { const r = ramadan(), key = String(r.year), L = S.r[key] || (S.r[key] = []), n = +v, i = L.indexOf(n); i < 0 ? L.push(n) : L.splice(i, 1); save("r"); hap("sel"); render(); break; }
     case "qstart": startQibla(); break;
+    case "qloc": try { if (TG && TG.LocationManager && TG.LocationManager.openSettings) TG.LocationManager.openSettings(); else getLoc(); } catch (x) { getLoc(); } break;
     case "qinfo": sheet(`<h3>Qıbla qalay tabıladı</h3><p class="mn">1. «Kompastı hám orındı qosıw» túymesin basıń, orın hám kompasqa ruxsat beriń.</p><p class="mn">2. Telefondı stolǵa qoyǵanday tegis uslań.</p><p class="mn">3. Kaaba belgisi joqarıdaǵı jasıl belgige túskenshe áste burılıń — telefon titireydi.</p><p class="mn">4. Dállik tómen bolsa, telefondı 8 sanı formasında 2–3 márte aylandırıń.</p><p class="note">GPS ruxsatı berilmese, baǵdar tańlanǵan qala boyınsha esaplanadı. Kompas sensorı joq bolsa, gradus kórsetiledi, jalǵan kompas kórsetilmeydi.</p>`); break;
     case "remind": { const u = `https://t.me/${CFG.BOT}?start=eskertiw_${S.p.city}`; if (TG && tgv("6.1")) { TG.openTelegramLink(u); try { TG.close(); } catch (x) {} } else open2(u); break; }
-    case "shareapp": shareApp(); break;
+    case "shareapp": shareApp(); if (!S.w.sh) { S.w.sh = 1; save("w"); } break;
+    case "nbonus": claimBonus(); break;
+    case "ntask": claimTask(k); break;
+    case "tonset": tonSheet(); break;
+    case "tonsave": tonSave(); break;
+    case "tondel": S.w.ton = ""; save("w"); closeSheet(); render(); break;
     case "sharecard": shareCard(null); break;
     case "sharez": e.stopPropagation(); shareCard(cur); break;
     case "closeshv": $("#shv") && $("#shv").remove(); syncBack(); break;
@@ -82,7 +88,7 @@ addEventListener("resize", () => { if (curPage() === "tasbeh") drawRing(true); }
 
 /* navigaciya */
 const NAVM = { home: "home", tasbeh: "tasbeh", namaz: "namaz", duas: "dualar", more: "kobirek" };
-$("#nav .in").innerHTML = TABS.map(([k, l]) => `<button data-a="go" data-t="${k}"><span class="mk" style="--m:url('${AS}nav/${NAVM[k]}.png')"></span>${l}</button>`).join("");
+$("#nav .in").innerHTML = TABS.map(([k, l]) => `<button data-a="go" data-t="${k}"><span class="mk" style="--m:url('${asset(`nav/${NAVM[k]}.png`)}')"></span>${l}</button>`).join("");
 
 /* waqıt jańalaw */
 setInterval(() => {
@@ -121,5 +127,5 @@ if (S.p.lang === "c") setLang(true);
 render();
 initTG();
 jmLoad();
-const sp = $("#sp"); setTimeout(() => { sp.style.opacity = 0; sp.style.pointerEvents = "none"; setTimeout(() => sp.remove(), 500); }, 1100);
+const sp = $("#sp"); setTimeout(() => { sp.style.opacity = 0; sp.style.pointerEvents = "none"; setTimeout(() => sp.remove(), 600); }, 2000);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
