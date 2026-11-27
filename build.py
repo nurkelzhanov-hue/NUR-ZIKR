@@ -1,0 +1,10 @@
+import json, os, glob
+os.makedirs("dist", exist_ok=True)
+d = json.load(open("data.json", encoding="utf-8"))
+t = open("src/index.tpl.html", encoding="utf-8").read()
+t = t.replace("%%CSS%%", open("src/style.css", encoding="utf-8").read())
+t = t.replace("%%DATA%%", json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+js = "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob("src/js/*.js")))
+t = t.replace("%%JS%%", js)
+open("dist/index.html", "w", encoding="utf-8").write(t)
+print("index.html", len(t.encode()))

@@ -1,4 +1,4 @@
-# Mini app statistikası (tegin, karta kerek emes): Cloudflare Worker + D1
+# Mini app statistikası hám jamaat zikri (tegin, karta kerek emes): Cloudflare Worker + D1
 
 Nátiyje: botqa `/stats` jazsańız, mını kóresiz: házir onlayn, búgin kirgenler, jańa adamlar, ashılıwlar, 7/30 kún, jámi, bloklaǵanlar, hadisqa jazılǵanlar. Hár kúni 22:00 de ózi esabat jiberedi.
 
@@ -26,7 +26,7 @@ wrangler deploy
 - `wrangler deploy` dan keyin silteme shıǵadı: `https://nurzikr-stats.SIZ.workers.dev`
 
 ## 3. Appqa hám botqa ulaw
-1. `index.html` daǵı `const STATS_URL="";` ge sol siltemeni jazıń, GitHub Pages ke qaytadan júkleń.
+1. `index.html` faylınıń joqarısındaǵı `API: "",` qatarına sol siltemeni jazıń (mısalı `API: "https://nurzikr-stats.SIZ.workers.dev",`), GitHub Pages ke qaytadan júkleń.
 2. Bottıń `.env` ine qosıń:
 ```
 STATS_URL=https://nurzikr-stats.SIZ.workers.dev
@@ -40,3 +40,12 @@ ADMIN_ID=ÓZ_TELEGRAM_ID_ŃIZ
 - Saqlanatuǵını: Telegram ID hám waqıt. Atı, telefon, xabarları saqlanbaydı.
 - "Házir onlayn": songı 5 minutta app ashıq bolǵan adamlar.
 - Tegin limit: kúnine 100 000 sorawǵa shekem (Workers) hám 100 000 jazıwǵa shekem (D1). Bizge uzaq waqıt jetedi.
+
+## v2: Jamaat zikri
+- Burın Worker ornatqan bolsańız, tek eki buyrıq jeterli: `wrangler d1 execute nurzikr --remote --file=schema.sql` (jańa kesteler qosıladı, eski maǵlıwmat óshpeydi) hám `wrangler deploy`.
+- Mini appta salawat aytılǵanda, sanaq hár 15 sekundta serverge qosıladı. Hámme adamlardıń jámi sanı Bas bettegi «Jamaat zikri» kartasında kórinedi.
+- Jańa maqset baslaw (mısalı Ramazanda), VS Code terminalında:
+```
+curl -X POST https://nurzikr-stats.SIZ.workers.dev/jamaat/new -H "X-Key: ADMIN_KEY" -H "Content-Type: application/json" -d "{\"title\":\"Ramazan salawatı\",\"goal\":500000}"
+```
+- Jalǵan sanaqtan qorǵaw: Telegram imzası tekseriledi, bir jiberiwde kóbi 3000, bir adamǵa kúnine kóbi 50 000.

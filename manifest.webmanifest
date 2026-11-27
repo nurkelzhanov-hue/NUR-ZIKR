@@ -1,0 +1,16 @@
+{
+  "name": "NUR ZIKR 2.0",
+  "short_name": "NUR ZIKR",
+  "description": "Zikr tasbeh, namaz waqıtları, duwalar, hadisler hám Islam kalendarı",
+  "lang": "kaa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081426",
+  "theme_color": "#081426",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

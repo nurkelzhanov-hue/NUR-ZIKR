@@ -1,0 +1,15 @@
+[Unit]
+Description=NUR ZIKR Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nurzikr
+WorkingDirectory=/opt/nurzikr
+ExecStart=/opt/nurzikr/venv/bin/python /opt/nurzikr/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
